@@ -8,6 +8,7 @@ import { Link, useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import Comments from '../components/Comments';
+import { AlertIcon, CameraIcon, EditIcon, PawIcon } from '../components/Icons';
 import '../styles/PublicationDetail.css';
 
 const EDAD_LABELS = { cachorro: 'Cachorro', corta: 'De corta edad', adulto: 'Adulto', senior: 'Senior' };
@@ -120,7 +121,9 @@ export default function PublicationDetail() {
         </Link>
         <div className="pub-card">
           <div className="pub-error">
-            <span>🐾</span>
+            <span className="pub-error-icon">
+              <PawIcon size={40} />
+            </span>
             <p>No se encontró la publicación.</p>
             <small>Vuelve al inicio y selecciona una mascota.</small>
           </div>
@@ -137,7 +140,9 @@ export default function PublicationDetail() {
         </Link>
         <div className="pub-card">
           <div className="pub-error">
-            <span>⚠️</span>
+            <span className="pub-error-icon">
+              <AlertIcon size={40} />
+            </span>
             <p>Ocurrió un error al cargar esta publicación.</p>
           </div>
         </div>
@@ -156,7 +161,8 @@ export default function PublicationDetail() {
           {esAutor && (
             <div className="pub-edit-bar">
               <Link to={`/editor?id=${item.id}`} className="btn-pub-edit">
-                ✏️ Editar publicación
+                <EditIcon size={15} />
+                <span>Editar publicación</span>
               </Link>
             </div>
           )}
@@ -166,7 +172,9 @@ export default function PublicationDetail() {
               <img src={fotoActiva} alt={item.nombre || 'Mascota'} id="heroImg" />
             ) : (
               <div className="pub-hero-placeholder">
-                <span>📷</span>
+                <span className="pub-hero-placeholder-icon">
+                  <CameraIcon size={36} />
+                </span>
                 <small>Sin fotos disponibles</small>
               </div>
             )}

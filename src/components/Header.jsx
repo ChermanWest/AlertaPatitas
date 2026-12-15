@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabaseClient';
+import { CommentIcon, EditIcon, LogInIcon, LogOutIcon, PawIcon, UserPlusIcon } from './Icons';
 import '../styles/Header.css';
 
 function tiempoTranscurrido(fechaISO) {
@@ -105,7 +106,7 @@ export default function Header() {
       <nav className="header-nav">
         <Link to="/" className="logo">
           <div className="logo-icon">
-            <img src="/dist/Mask-group@2x.png" alt="Logo Alerta Patitas" className="logo-icon-img" />
+            <img src="/Mask-group@2x.png" alt="Logo Alerta Patitas" className="logo-icon-img" />
           </div>
           <span className="logo-text">Alerta Patitas</span>
         </Link>
@@ -124,7 +125,7 @@ export default function Header() {
               onClick={alClickCampana}
             >
               <span className="heart-icon">
-                <img src="/dist/Vector.svg" alt="Notificaciones" className="nav-icon-img" />
+                <img src="/Vector.svg" alt="Notificaciones" className="nav-icon-img" />
               </span>
               {usuario && noLeidas > 0 && (
                 <span className="badge">{noLeidas > 9 ? '9+' : noLeidas}</span>
@@ -145,7 +146,9 @@ export default function Header() {
                       className={`notif-item ${n.leido ? '' : 'notif-item--nueva'}`}
                       onClick={() => setNotifAbierto(false)}
                     >
-                      <span className="notif-icon">💬</span>
+                      <span className="notif-icon">
+                        <CommentIcon size={17} />
+                      </span>
                       <div className="notif-texto">
                         <p>
                           <strong>{n.autor_nombre}</strong> comentó en la publicacion de {' '}
@@ -167,7 +170,7 @@ export default function Header() {
                 <div className="login-dropdown">
                   <Link to="/login" className="login-opt login-opt--primary">
                     <span className="lopt-icon">
-                      <img src="/dist/log3.png" alt="Iniciar Sesión" className="lopt-icon-img" />
+                      <LogInIcon size={18} />
                     </span>
                     <div>
                       <strong>Iniciar Sesión</strong>
@@ -177,7 +180,7 @@ export default function Header() {
                   <div className="login-divider"></div>
                   <Link to="/registro" className="login-opt">
                     <span className="lopt-icon">
-                      <img src="/dist/reg1.png" alt="Registrarse" className="lopt-icon-img" />
+                      <UserPlusIcon size={18} />
                     </span>
                     <div>
                       <strong>Registrarse</strong>
@@ -187,7 +190,7 @@ export default function Header() {
                   <div className="login-divider"></div>
                   <Link to="/editor" className="login-opt login-opt--publish">
                     <span className="lopt-icon">
-                      <img src="/dist/shape1-32-png@2x.png" alt="Crear publicación" className="lopt-icon-img" />
+                      <PawIcon size={18} />
                     </span>
                     <div>
                       <strong>Crea una publicación</strong>
@@ -204,7 +207,9 @@ export default function Header() {
                 </button>
                 <div className="login-dropdown">
                   <div className="login-opt login-opt--primary" style={{ cursor: 'default' }}>
-                    <span className="lopt-icon">🐾</span>
+                    <span className="lopt-icon">
+                      <PawIcon size={18} />
+                    </span>
                     <div>
                       <strong>{usuario.nick}</strong>
                       <small>{usuario.email}</small>
@@ -212,7 +217,9 @@ export default function Header() {
                   </div>
                   <div className="login-divider"></div>
                   <Link to="/editor" className="login-opt login-opt--publish">
-                    <span className="lopt-icon">📝</span>
+                    <span className="lopt-icon">
+                      <EditIcon size={18} />
+                    </span>
                     <div>
                       <strong>Crea una publicación</strong>
                       <small>Reporta una mascota</small>
@@ -228,7 +235,9 @@ export default function Header() {
                       cerrarSesion();
                     }}
                   >
-                    <span className="lopt-icon">🚪</span>
+                    <span className="lopt-icon">
+                      <LogOutIcon size={18} />
+                    </span>
                     <div>
                       <strong>Cerrar sesión</strong>
                       <small>Salir de tu cuenta</small>

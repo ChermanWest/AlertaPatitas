@@ -2,11 +2,20 @@
    ALERTA PATITAS — Editor.jsx  (crear / editar publicación)
    ============================================================ */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../context/AuthContext';
 import Gallery from '../components/Gallery';
+import {
+  AlertIcon,
+  CheckCircleIcon,
+  ChevronDownIcon,
+  LoaderIcon,
+  MapPinIcon,
+  PawIcon,
+  PhoneIcon,
+} from '../components/Icons';
 
 
 const ESTILOS_FEEDBACK = {
@@ -41,15 +50,25 @@ export default function Editor() {
   const [cargandoInicial, setCargandoInicial] = useState(Boolean(idEdicion));
 
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const accordionRef = useRef(null);
   const SECTORES_ARICA = [
     'Centro',
     'Chinchorro',
     'Mall Plaza',
     '11 de Septiembre',
     'Industriales',
-    'Azapa'
-    
+    'Azapa',
   ];
+
+  useEffect(() => {
+    function cerrarSiAfuera(e) {
+      if (accordionRef.current && !accordionRef.current.contains(e.target)) {
+        setMenuAbierto(false);
+      }
+    }
+    document.addEventListener('mousedown', cerrarSiAfuera);
+    return () => document.removeEventListener('mousedown', cerrarSiAfuera);
+  }, []);
 
   const cargarParaEditar = useCallback(async () => {
     if (!idEdicion) return;
@@ -143,7 +162,7 @@ export default function Editor() {
 
     const errores = validar();
     if (errores.length > 0) {
-      setFeedback({ tipo: 'error', mensaje: '⚠️ ' + errores[0] });
+      setFeedback({ tipo: 'error', mensaje: errores[0] });
       return;
     }
 
@@ -153,11 +172,11 @@ export default function Editor() {
       let fotoUrls = publicacionOriginal?.fotos || [];
 
       if (images.some(Boolean)) {
-        setFeedback({ tipo: 'cargando', mensaje: '🖼️ Subiendo imágenes…' });
+        setFeedback({ tipo: 'cargando', mensaje: 'Subiendo imágenes…' });
         fotoUrls = await subirFotos();
       }
 
-      setFeedback({ tipo: 'cargando', mensaje: idEdicion ? '⏳ Guardando cambios…' : '⏳ Guardando publicación…' });
+      setFeedback({ tipo: 'cargando', mensaje: idEdicion ? 'Guardando cambios…' : 'Guardando publicación…' });
 
       const datos = {
         nombre: form.nombre.trim(),
@@ -166,7 +185,7 @@ export default function Editor() {
         tamano: form.tamano,
         edad: form.edad,
         estado: form.estado ? 'perdido' : 'buscando',
-        zona: form.zona, // 🟢 ahora sí se guarda el sector
+        zona: form.zona,
         descripcion: form.descripcion.trim(),
         contacto: form.contacto.trim(),
         autor_id: usuario.id,
@@ -180,17 +199,17 @@ export default function Editor() {
       if (idEdicion) {
         const { error } = await supabase.from('mascotas').update(datos).eq('id', idEdicion);
         if (error) throw error;
-        setFeedback({ tipo: 'exito', mensaje: '✅ ¡Cambios guardados correctamente!' });
+        setFeedback({ tipo: 'exito', mensaje: '¡Cambios guardados correctamente!' });
       } else {
         const { error } = await supabase.from('mascotas').insert(datos);
         if (error) throw error;
-        setFeedback({ tipo: 'exito', mensaje: '✅ ¡Publicación guardada correctamente!' });
+        setFeedback({ tipo: 'exito', mensaje: '¡Publicación guardada correctamente!' });
         setForm(FORM_INICIAL);
         setImages([null, null, null]);
       }
     } catch (err) {
       console.error('Error al publicar:', err);
-      setFeedback({ tipo: 'error', mensaje: '❌ ' + (err.message || 'Error al guardar. Revisa tu conexión.') });
+      setFeedback({ tipo: 'error', mensaje: err.message || 'Error al guardar. Revisa tu conexión.' });
     } finally {
       setPublicando(false);
     }
@@ -213,12 +232,12 @@ export default function Editor() {
         <section className="pet-info-panel3">
           <div className="tipo-de-busqueda">TIPO DE BÚSQUEDA</div>
           <div className="toggle-wrapper">
-            <span className="opcion">Buscando</span>
+            <span className={`opcion${!form.estado ? ' opcion--active' : ''}`}>Buscando</span>
             <label className="switch-container">
               <input type="checkbox" checked={form.estado} onChange={(e) => actualizarCampo('estado', e.target.checked)} />
               <span className="slider"></span>
             </label>
-            <span className="opcion">
+            <span className={`opcion${form.estado ? ' opcion--active' : ''}`}>
               Extraviado/
               <br /> Sin hogar
             </span>
@@ -297,21 +316,28 @@ export default function Editor() {
           <section className="report-container">
             <h2 className="report-title">SECTOR DE EXTRAVÍO</h2>
 
-            {/* 🟤 Acordeón de sectores — ahora es el único selector de ubicación, estilo café */}
-            <div className="accordion accordion--cafe" style={{ position: 'relative' }}>
-              <div
+            {/* Acordeón de sectores — único selector de ubicación */}
+            <div className={`accordion accordion--cafe${menuAbierto ? ' accordion--open' : ''}`} ref={accordionRef}>
+              <button
+                type="button"
                 className="accordion-header"
                 onClick={() => setMenuAbierto(!menuAbierto)}
-                style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+                aria-expanded={menuAbierto}
               >
-                <div className="accordion-info">📍 {form.zona || 'Seleccionar sector...'}</div>
-                <span className="icon-chevron" style={{ transform: menuAbierto ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>⌄</span>
-              </div>
+                <div className="accordion-info">
+                  <MapPinIcon size={17} className="accordion-pin-icon" />
+                  <span>{form.zona || 'Seleccionar sector...'}</span>
+                </div>
+                <span className={`icon-chevron${menuAbierto ? ' icon-chevron--open' : ''}`}>
+                  <ChevronDownIcon size={18} />
+                </span>
+              </button>
 
               {menuAbierto && (
                 <div className="accordion-dropdown">
                   {SECTORES_ARICA.map((sector) => (
-                    <div
+                    <button
+                      type="button"
                       key={sector}
                       className={`accordion-dropdown-item${form.zona === sector ? ' active' : ''}`}
                       onClick={() => {
@@ -320,7 +346,7 @@ export default function Editor() {
                       }}
                     >
                       {sector}
-                    </div>
+                    </button>
                   ))}
                 </div>
               )}
@@ -328,7 +354,8 @@ export default function Editor() {
 
             <div className="contact-card">
               <div className="contact-header">
-                <h3>📞 DATOS DE CONTACTO</h3>
+                <PhoneIcon size={17} className="contact-header-icon" />
+                <h3>DATOS DE CONTACTO</h3>
               </div>
               <div className="input-group">
                 <textarea
@@ -341,22 +368,22 @@ export default function Editor() {
               </div>
             </div>
 
-            <button type="button" className="btn-publish" onClick={publicar} disabled={publicando}>
-              {publicando ? 'Publicando…' : idEdicion ? 'GUARDAR CAMBIOS 🐾' : 'PUBLICAR 🐾'}
+            <button type="button" className="btn btn-publish" onClick={publicar} disabled={publicando}>
+              <span>{publicando ? 'Publicando…' : idEdicion ? 'GUARDAR CAMBIOS' : 'PUBLICAR'}</span>
+              {!publicando && <PawIcon size={18} className="btn-publish-icon" />}
             </button>
 
             {feedback && (
               <div
+                className="editor-feedback"
                 style={{
-                  marginTop: 12,
-                  padding: '12px 16px',
-                  borderRadius: 12,
-                  fontSize: 14,
-                  fontWeight: 600,
                   ...ESTILOS_FEEDBACK[feedback.tipo],
                 }}
               >
-                {feedback.mensaje}
+                {feedback.tipo === 'error' && <AlertIcon size={18} className="feedback-icon" />}
+                {feedback.tipo === 'exito' && <CheckCircleIcon size={18} className="feedback-icon" />}
+                {feedback.tipo === 'cargando' && <LoaderIcon size={18} className="feedback-icon feedback-icon--spin" />}
+                <span>{feedback.mensaje}</span>
               </div>
             )}
 

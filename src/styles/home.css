@@ -673,7 +673,13 @@ button { cursor: pointer; font-family: var(--font-body); }
   font-size: 13px;
 }
 
-.pet-card-img--placeholder span { font-size: 32px; }
+.pet-card-img--placeholder span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-chocolate);
+  opacity: 0.55;
+}
 
 /* Badge estado */
 .pet-badge {
@@ -777,8 +783,11 @@ button { cursor: pointer; font-family: var(--font-body); }
 }
 
 .cards-empty-state .empty-icon {
-  font-size: 48px;
-  opacity: 0.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-chocolate);
+  opacity: 0.45;
 }
 
 .cards-empty-state p {
@@ -812,8 +821,11 @@ button { cursor: pointer; font-family: var(--font-body); }
 
 .cards-loading-state .empty-icon,
 .cards-error-state .empty-icon {
-  font-size: 48px;
-  opacity: 0.4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-chocolate);
+  opacity: 0.45;
 }
 
 .cards-loading-state p,
@@ -884,14 +896,24 @@ button { cursor: pointer; font-family: var(--font-body); }
 .footer-logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  flex-shrink: 0;
   color: var(--color-white);
+}
+
+.footer-logo .logo-icon {
+  width: 38px;
+  height: 38px;
+  background: transparent;
+  border-radius: 0;
+  flex-shrink: 0;
 }
 
 .footer-logo .logo-text {
   font-family: var(--font-logo);
-  font-size: 16px;
+  font-size: 18px;
   color: var(--color-gold);
+  white-space: nowrap;
 }
 
 .footer-copy {
@@ -977,6 +999,26 @@ button { cursor: pointer; font-family: var(--font-body); }
   height: 48px;
   object-fit: contain;
   display: block;
+}
+
+/* Selector de zona en filtros */
+.accordion-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  background: var(--color-cream);
+  border: 1px solid var(--color-gray-border);
+  padding: 9px 10px;
+  transition: border-color var(--transition);
+}
+
+.accordion-wrap:hover {
+  border-color: var(--color-chocolate);
+}
+
+.accordion-wrap .accordion-info {
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
 /* Decoraciones flotantes del hero (hueso, patita, lazo) */

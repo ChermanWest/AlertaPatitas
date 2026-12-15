@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CameraIcon } from './Icons';
 
 const EDAD_LABELS = { cachorro: 'Cachorro', corta: 'De corta edad', adulto: 'Adulto', senior: 'Senior' };
 
@@ -36,7 +37,9 @@ export default function PetCard({ mascota }) {
             <img src={foto} alt={mascota.nombre || 'Mascota'} className="pet-card-img" loading="lazy" />
           ) : (
             <div className="pet-card-img pet-card-img--placeholder">
-              <span>📷</span>
+              <span className="placeholder-icon">
+                <CameraIcon size={30} />
+              </span>
               <small>Sin foto</small>
             </div>
           )}

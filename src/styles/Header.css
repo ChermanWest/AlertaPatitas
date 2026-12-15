@@ -47,7 +47,12 @@
 }
 
 .notif-icon {
-  font-size: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-chocolate);
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .notif-texto p {

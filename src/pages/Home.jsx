@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useMascotas } from '../hooks/useMascotas';
 import Filters, { FILTROS_INICIALES } from '../components/Filters';
 import PetCard from '../components/PetCard';
+import { AlertIcon, PawIcon } from '../components/Icons';
 
 /* ── Normalización de valores (igual criterio que el filters.js original) ── */
 const MAPAS_NORMALIZACION = {
@@ -61,7 +62,7 @@ export default function Home() {
             <h1 className="hero-title">
               Alerta Patitas
               <span className="hero-paw">
-                <img src="/dist/shape2-png@2x.png" alt="" className="hero-paw-img" />
+                <img src="/shape2-png@2x.png" alt="" className="hero-paw-img" />
               </span>
             </h1>
             <p className="hero-subtitle">La comunidad que ayuda a reencontrar mascotas con sus familias.</p>
@@ -78,15 +79,15 @@ export default function Home() {
 
           </div>
 
-          <img src="/dist/img8@2x.png" alt="Mascotas" className="hero-img" />
+          <img src="/img8@2x.png" alt="Mascotas" className="hero-img" />
           <span className="deco deco--bone">
-            <img src="/dist/shape@2x.png" alt="" className="deco-img" />
+            <img src="/shape@2x.png" alt="" className="deco-img" />
           </span>
           <span className="deco deco--paw">
-            <img src="/dist/shape1-32-png@2x.png" alt="" className="deco-img" />
+            <img src="/shape1-32-png@2x.png" alt="" className="deco-img" />
           </span>
           <span className="deco deco--bow">
-            <img src="/dist/shape3-png@2x.png" alt="" className="deco-img" />
+            <img src="/shape3-png@2x.png" alt="" className="deco-img" />
           </span>
         </div>
       </section>
@@ -117,14 +118,18 @@ export default function Home() {
             <div className="cards-grid" id="cardsGrid">
               {loading && (
                 <div className="cards-loading-state visible">
-                  <span className="empty-icon">🐾</span>
+                  <span className="empty-icon">
+                    <PawIcon size={44} />
+                  </span>
                   <p>Cargando mascotas…</p>
                 </div>
               )}
 
               {!loading && error && (
                 <div className="cards-error-state visible">
-                  <span className="empty-icon">⚠️</span>
+                  <span className="empty-icon">
+                    <AlertIcon size={44} />
+                  </span>
                   <p>No se pudieron cargar las mascotas.</p>
                   <button onClick={recargar} className="btn-filter-clear">
                     Reintentar
@@ -134,7 +139,9 @@ export default function Home() {
 
               {!loading && !error && mascotas.length === 0 && (
                 <div className="cards-empty-state visible">
-                  <span className="empty-icon">🐾</span>
+                  <span className="empty-icon">
+                    <PawIcon size={44} />
+                  </span>
                   <p>Aún no hay publicaciones. ¡Sé el primero!</p>
                   <Link to="/editor" className="btn-filter-clear">
                     Crear primera publicación
@@ -144,7 +151,9 @@ export default function Home() {
 
               {!loading && !error && mascotas.length > 0 && visibles.length === 0 && (
                 <div className="cards-empty-state visible">
-                  <span className="empty-icon">🐾</span>
+                  <span className="empty-icon">
+                    <PawIcon size={44} />
+                  </span>
                   <p>No se encontraron mascotas con estos filtros.</p>
                   <small>Intenta cambiar los criterios de búsqueda.</small>
                 </div>

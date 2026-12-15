@@ -5,6 +5,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabaseClient';
 import { useAuth } from '../context/AuthContext';
+import { CommentIcon } from './Icons';
 
 
 export default function Comments({ mascotaId }) {
@@ -96,7 +97,10 @@ export default function Comments({ mascotaId }) {
 
   return (
     <aside className="comments-panel">
-      <h3 className="comments-title">💬 Comentarios ({comentarios.length})</h3>
+      <h3 className="comments-title">
+        <CommentIcon size={17} />
+        <span>Comentarios ({comentarios.length})</span>
+      </h3>
 
       <div className="comments-list">
         {cargando && <p className="comments-empty">Cargando comentarios…</p>}

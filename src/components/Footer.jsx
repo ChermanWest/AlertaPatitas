@@ -3,7 +3,9 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-logo">
-          <img src="/dist/Mask-group@2x.png" alt="Alerta Patitas" className="logo-img" />
+          <div className="logo-icon">
+            <img src="/Mask-group@2x.png" alt="Logo Alerta Patitas" className="logo-icon-img" />
+          </div>
           <span className="logo-text">Alerta Patitas</span>
         </div>
         <p className="footer-copy">© {new Date().getFullYear()} Alerta Patitas – Ayudando a reunir familias con sus mascotas.</p>

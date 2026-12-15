@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { PawIcon } from '../components/Icons';
 
 // TODO: reemplazar con los datos reales del equipo (nombre, rol y foto)
 const EQUIPO = [
@@ -6,21 +7,20 @@ const EQUIPO = [
     id: 1,
     nombre: 'Matias Sagredo ',
     rol: 'Desarrollador',
-    foto: '../public/fotos-perfil/matias.png',
+    foto: '/fotos-perfil/matias.png',
   },
   {
     id: 2,
     nombre: 'German Castro',
     rol: 'jefe de equipo',
-    foto: '../public/fotos-perfil/german.png',
+    foto: '/fotos-perfil/german.png',
   },
   {
     id: 3,
     nombre: 'Javier Echeverria',
     rol: 'Desarrollador',
-    foto: '../public/fotos-perfil/javier.png',
+    foto: '/fotos-perfil/javier.png',
   },
- 
 ];
 
 export default function AcercaDeNosotros() {
@@ -28,10 +28,10 @@ export default function AcercaDeNosotros() {
     <>
       <section className="about-hero">
         <span className="about-deco about-deco--bone">
-          <img src="/dist/shape@2x.png" alt="" className="deco-img" />
+          <img src="/shape@2x.png" alt="" className="deco-img" />
         </span>
         <span className="about-deco about-deco--paw">
-          <img src="/dist/shape1-32-png@2x.png" alt="" className="deco-img" />
+          <img src="/shape1-32-png@2x.png" alt="" className="deco-img" />
         </span>
 
         <div className="about-hero-inner">
@@ -58,7 +58,9 @@ Conoce a las personas detrás de Alerta Patitas, quienes trabajan con dedicació
                     className="team-card-photo-img"
                   />
                 ) : (
-                  <span className="team-card-photo-placeholder">🐾</span>
+                  <span className="team-card-photo-placeholder">
+                    <PawIcon size={32} />
+                  </span>
                 )}
               </div>
               <div className="team-card-body">

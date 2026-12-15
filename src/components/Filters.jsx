@@ -12,6 +12,7 @@
    ============================================================ */
 
 import { useState } from 'react';
+import { ChevronDownIcon, MapPinIcon } from './Icons';
 
 export const FILTROS_INICIALES = {
   mascotas: [],
@@ -140,23 +141,25 @@ export default function Filters({ filtros, setFiltros, onAplicar, onLimpiar }) {
       <div className="filter-group">
         <p className="filter-label">Zona</p>
         <div className="accordion-wrap">
-          <div
+          <button
+            type="button"
             className="accordion-header"
             onClick={() => setZonaAbierta(!zonaAbierta)}
-            style={{ cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+            aria-expanded={zonaAbierta}
           >
-            <div className="accordion-info">📍 {filtros.zona || 'Todas las zonas'}</div>
-            <span
-              className="icon-chevron"
-              style={{ transform: zonaAbierta ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}
-            >
-              ⌄
+            <div className="accordion-info">
+              <MapPinIcon size={15} className="accordion-pin-icon" />
+              <span>{filtros.zona || 'Todas las zonas'}</span>
+            </div>
+            <span className={`icon-chevron${zonaAbierta ? ' icon-chevron--open' : ''}`}>
+              <ChevronDownIcon size={16} />
             </span>
-          </div>
+          </button>
 
           {zonaAbierta && (
             <div className="accordion-dropdown">
-              <div
+              <button
+                type="button"
                 className={`accordion-dropdown-item${filtros.zona === null ? ' active' : ''}`}
                 onClick={() => {
                   setFiltros((f) => ({ ...f, zona: null }));
@@ -164,9 +167,10 @@ export default function Filters({ filtros, setFiltros, onAplicar, onLimpiar }) {
                 }}
               >
                 Todas las zonas
-              </div>
+              </button>
               {SECTORES_ARICA.map((sector) => (
-                <div
+                <button
+                  type="button"
                   key={sector}
                   className={`accordion-dropdown-item${filtros.zona === sector ? ' active' : ''}`}
                   onClick={() => {
@@ -175,7 +179,7 @@ export default function Filters({ filtros, setFiltros, onAplicar, onLimpiar }) {
                   }}
                 >
                   {sector}
-                </div>
+                </button>
               ))}
             </div>
           )}

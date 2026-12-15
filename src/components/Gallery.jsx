@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CameraIcon, PawIcon } from './Icons';
 
 /**
  * Sube hasta 3 fotos y permite navegar entre ellas antes de publicar.
@@ -55,23 +56,25 @@ export default function Gallery({ images, setImages }) {
   return (
     <section className="center-image-section" aria-label="Galería de fotos">
       <div className="gallery-main" id="galleryMain">
-        {!hayImagenes && (
-          <div className="gallery-placeholder-text" id="galleryPlaceholder">
-            <span className="gallery-icon">🐾</span>
+        {!hayImagenes ? (
+          <label className="gallery-placeholder-text" id="galleryPlaceholder" htmlFor="imageUpload">
+            <span className="gallery-icon">
+              <PawIcon size={52} />
+            </span>
             <span>Sube una foto de tu mascota</span>
+          </label>
+        ) : (
+          <div id="slidesContainer">
+            {images.map(
+              (img, i) =>
+                img && (
+                  <div key={i} className={`slide${i === currentIndex ? ' active' : ''}`} data-index={i}>
+                    <img src={img.url} alt={`Foto ${i + 1}`} />
+                  </div>
+                )
+            )}
           </div>
         )}
-
-        <div id="slidesContainer">
-          {images.map(
-            (img, i) =>
-              img && (
-                <div key={i} className={`slide${i === currentIndex ? ' active' : ''}`} data-index={i}>
-                  <img src={img.url} alt={`Foto ${i + 1}`} />
-                </div>
-              )
-          )}
-        </div>
 
         {filledIndexes.length > 1 && (
           <>
@@ -104,7 +107,9 @@ export default function Gallery({ images, setImages }) {
               <img src={images[i].url} alt={`Foto ${i + 1}`} />
             ) : (
               <div className="thumb-placeholder">
-                <span className="thumb-icon">📷</span>
+                <span className="thumb-icon">
+                  <CameraIcon size={22} />
+                </span>
                 <span>Foto {i + 1}</span>
               </div>
             )}
